@@ -1,0 +1,387 @@
+/* --- Variables de Diseño Original --- */
+:root {
+    --negro-obsidiana: #0d0d0d;
+    --bronce: #b59410;
+    --bronce-oscuro: #8c730d;
+    --blanco-crudo: #f5f5f5;
+    --gris-lujo: #a6a6a6;
+    --font-serif: 'Bodoni Moda', serif;
+    --font-sans: 'Montserrat', sans-serif;
+}
+
+/* --- Reset y Scroll --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Para que al dar clic en Suites baje suavemente */
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--negro-obsidiana);
+    color: var(--blanco-crudo);
+    overflow-x: hidden;
+    overflow-y: auto; /* Habilita el scroll para que funcionen los enlaces del nav */
+}
+
+/* --- Navegación --- */
+.navbar {
+    position: absolute; /* Cambiado de fixed a absolute para evitar deformación en scroll */
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 10%;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    letter-spacing: 12px;
+    color: var(--blanco-crudo);
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links li { margin-left: 45px; }
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--gris-lujo);
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    transition: 0.4s;
+}
+
+.nav-links a:hover { color: var(--bronce); }
+
+.btn-nav {
+    border: 1px solid var(--bronce);
+    color: var(--bronce) !important;
+    padding: 12px 25px;
+}
+
+/* --- Hero Section --- */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.video-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.overlay {
+    position: absolute;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(0,0,0,0.3) 0%, rgba(13,13,13,0.9) 100%);
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    width: 90%;
+    max-width: 1200px;
+}
+
+h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 35px;
+}
+
+/* --- Barra de Reserva (Diseño de la imagen) --- */
+.booking-bar {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 4px;
+}
+
+.input-group {
+    flex: 1;
+    text-align: left;
+    padding: 0 20px;
+}
+
+.input-group label {
+    font-size: 0.6rem;
+    color: var(--bronce);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.input-group input, .input-group select {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(181, 148, 16, 0.3);
+    color: white;
+    width: 100%;
+    padding: 10px 0;
+    outline: none;
+}
+
+.btn-booking {
+    background: var(--bronce);
+    color: var(--negro-obsidiana);
+    border: none;
+    padding: 20px 40px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* --- Sección Suites --- */
+.suites-section {
+    padding: 100px 10%;
+    background-color: var(--negro-obsidiana);
+}
+
+.suites-section h2 {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.suites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 50px;
+}
+
+.suite-card {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.4s;
+}
+
+.suite-card:hover { border-color: var(--bronce); transform: translateY(-10px); }
+
+.suite-image { height: 450px; overflow: hidden; }
+.suite-image img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: 0.5s; }
+.suite-card:hover .suite-image img { opacity: 1; }
+
+.suite-info { padding: 40px; text-align: center; }
+
+/* ===== PUBLICIDAD ===== */
+
+/* ===== PUBLICIDAD PREMIUM ===== */
+
+.ads-section{
+    background: #0d0d0d;
+    padding: 110px 8%;
+    color: white;
+}
+
+.ads-container{
+    max-width: 1450px;
+    margin: auto;
+}
+
+.ads-header{
+    margin-bottom: 50px;
+}
+
+.ads-header h2{
+    font-size: 3rem;
+    font-family: 'Bodoni Moda', serif;
+    margin-top: 10px;
+}
+
+.hotel-ads-grid{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    margin-bottom: 120px;
+}
+
+.hotel-ad-card{
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    height: 500px;
+}
+
+.hotel-ad-card img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+
+.hotel-ad-card:hover img{
+    transform: scale(1.06);
+}
+
+.ad-overlay{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,.15));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 35px;
+}
+
+.ad-overlay h3{
+    font-size: 2rem;
+    font-family: 'Bodoni Moda', serif;
+    margin-bottom: 10px;
+}
+
+.ad-overlay p{
+    color: #d8d8d8;
+    line-height: 1.6;
+    max-width: 500px;
+}
+
+/* ===== VIAJES ===== */
+
+.travel-section{
+    background: #151515;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.travel-content{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+}
+
+.travel-text{
+    padding: 70px;
+}
+
+.travel-text h2{
+    font-size: 3rem;
+    margin: 15px 0 25px;
+    font-family: 'Bodoni Moda', serif;
+}
+
+.travel-text p{
+    color: #cfcfcf;
+    line-height: 1.8;
+    margin-bottom: 35px;
+    max-width: 550px;
+}
+
+.travel-image{
+    height: 100%;
+}
+
+.travel-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.travel-btn{
+    display: inline-block;
+    padding: 16px 40px;
+    border: 1px solid white;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .4s ease;
+}
+
+.travel-btn:hover{
+    background: white;
+    color: black;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width: 1000px){
+
+    .hotel-ads-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .travel-content{
+        grid-template-columns: 1fr;
+    }
+
+    .travel-text{
+        padding: 45px;
+    }
+
+    .hotel-ad-card{
+        height: 380px;
+    }
+
+}
+
+/*==== adaptado === */
+
+/* ===== PUBLICIDAD HOTEL FORMATO A3 ===== */
+
+.hotel-ads-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    margin-bottom: 120px;
+}
+
+.hotel-ad-card{
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+
+    /* FORMATO VERTICAL TIPO A3 */
+    aspect-ratio: 1 / 1.414;
+
+    background: #111;
+    box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+
+.hotel-ad-card img{
+    width: 100%;
+    height: 100%;
+
+    /* MUESTRA TODA LA PUBLICIDAD */
+    object-fit: contain;
+
+    background: #111;
+
+    transition: transform .6s ease;
+    padding: 10px;
+}
+
+.hotel-ad-card:hover img{
+    transform: scale(1.02);
+}

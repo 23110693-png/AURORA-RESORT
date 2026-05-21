@@ -1,0 +1,96 @@
+:root {
+    --negro-obsidiana: #0d0d0d;
+    --bronce: #b59410;
+    --bronce-oscuro: #8c730d;
+    --blanco-crudo: #f5f5f5;
+    --gris-lujo: #a6a6a6;
+    --font-serif: 'Bodoni Moda', serif;
+    --font-sans: 'Montserrat', sans-serif;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* NAV */
+.nav-principal {
+    position: fixed;
+    width: 100%;
+    padding: 20px 40px;
+    z-index: 10;
+}
+
+.nav-logo {
+    color: var(--blanco-crudo);
+    font-family: var(--font-serif);
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+/* HERO */
+.suiteE-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* VIDEO */
+.suiteE-video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* CAPA OSCURA */
+.suiteE-capa {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* CONTENIDO */
+.suiteE-contenido {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--blanco-crudo);
+    text-align: center;
+}
+
+.suiteE-titulo {
+    font-family: var(--font-serif);
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.suiteE-texto {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    color: var(--gris-lujo);
+    margin-bottom: 25px;
+}
+
+/* BOTÓN */
+.suiteE-boton {
+    text-decoration: none;
+    padding: 12px 25px;
+    border: 1px solid var(--bronce);
+    color: var(--bronce);
+    font-family: var(--font-sans);
+    transition: 0.3s;
+}
+
+.suiteE-boton:hover {
+    background: var(--bronce);
+    color: var(--negro-obsidiana);
+}
